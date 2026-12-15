@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prestige École Gestion — School Management</title>
+<link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23143D2B%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2734%27 font-family=%27Arial%27 font-weight=%27800%27 fill=%27%23C28538%27 text-anchor=%27middle%27%3E%C3%89%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css?v=2.6.0-prestige">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo" id="appLogo">É</div>
+      <div class="brand-text">
+        <h1 id="appTitle">Gestion École</h1>
+        <p id="schoolSub">School Management System</p>
+      </div>
+    </div>
+    <nav id="tabs" aria-label="Navigation principale">
+      <div class="nav-group">VUE D'ENSEMBLE</div><button data-tab="dashboard" class="active" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Dashboard</span></button>
+      <div class="nav-group">GESTION SCOLAIRE</div><button data-tab="students" title="Élèves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Élèves</span></button>
+      <button data-tab="classes" title="Classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Classes</span></button>
+      <div class="nav-group">FINANCES</div><button data-tab="payments" title="Paiements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg><span>Paiements</span></button>
+      <button data-tab="finance" title="Finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg><span>Finance</span></button>
+      <button data-tab="years" title="Années scolaires"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Années scolaires</span></button>
+      <div class="nav-group">PÉDAGOGIE</div><button data-tab="teachers" title="Enseignants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Enseignants</span></button>
+      <button data-tab="timetable" title="Emploi du temps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span>Emploi du temps</span></button>
+      <button data-tab="grades" title="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Notes</span></button>
+      <div class="nav-group">RAPPORTS</div><button data-tab="archives" title="Archives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span>Archives</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div id="currentUser" class="current-user" hidden></div>
+      <button class="side-action" onclick="openSchoolSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Réglages</span></button>
+      <button id="logoutBtn" class="side-action" onclick="logout()" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg><span>Déconnexion</span></button>
+      <button id="theme" class="side-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span id="themeLabel">Sombre</span></button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="ghost icon-btn" id="collapseBtn" onclick="toggleSidebar()" title="Réduire le menu" aria-label="Réduire le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><div class="page-head"><h2 id="pageTitle">Tableau de bord</h2><p id="pageSub" class="page-sub">Vue d'ensemble de votre établissement</p></div>
+      <div class="global-search" id="globalSearchWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearch" type="search" placeholder="Rechercher un élève, reçu..." autocomplete="off" aria-label="Recherche globale">
+        <div id="globalSearchResults" class="global-search-results" hidden></div>
+      </div>
+      <label class="month-picker" id="topMonthWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <input type="month" id="dashMonth" aria-label="Mois">
+      </label>
+      <button class="ghost" id="langToggle" onclick="toggleLang()" title="Français / العربية">العربية</button>
+      <button class="primary quick-action" onclick="openPayment()">+ Nouveau paiement</button>
+    </header>
+
+    <main>
+      <section id="tab-dashboard">
+        <div class="quick-actions">
+          <button class="ghost" onclick="openStudent()">+ Ajouter un élève</button>
+          <button class="ghost" onclick="openPayment()">+ Nouveau paiement</button>
+          <button class="ghost" onclick="showTab('payments')">Voir les impayés</button>
+          <button class="ghost" onclick="showTab('archives')">Ouvrir les archives</button>
+          <button class="ghost" onclick="createBackupNow()">Sauvegarder maintenant</button>
+        </div>
+        <div id="kpis" class="grid kpi-grid"></div>
+        <div class="cols chart-cols">
+          <div class="card"><h3>Encaissements vs impayés</h3><div id="chartPaidUnpaid" class="chart"></div></div>
+          <div class="card"><h3>Paiements par méthode</h3><div id="chartMethods" class="chart"></div></div>
+        </div>
+        <div class="cols">
+          <div class="card"><h3>Paiements récents</h3><div id="recent" class="scroll-list scroll-list--side"></div></div>
+          <div class="card"><h3>Impayés du mois</h3><div id="dashUnpaid" class="scroll-list scroll-list--side"></div></div>
+        </div>
+      </section>
+
+      <section id="tab-students" hidden>
+        <div class="toolbar"><input id="studentQ" placeholder="Rechercher élève, parent, téléphone…"><select id="studentClass"></select><button class="ghost" onclick="showArchivedStudents()">Élèves archivés</button><button class="primary" onclick="openStudent()">+ Élève</button></div>
+        <div class="card"><div class="scroll-list scroll-list--main table-scroll"><table><thead><tr><th>Élève</th><th>Classes / cours</th><th>Parent</th><th>Téléphone</th><th>Frais</th><th></th></tr></thead><tbody id="studentsBody"></tbody></table></div></div>
+      </section>
+
+      <section id="tab-classes" hidden>
+        <div class="toolbar"><button class="primary" onclick="openClass()">+ Classe</button></div>
+        <div id="classesGrid" class="grid scroll-list scroll-list--main scroll-list--grid"></div>
+      </section>
+
+      <section id="tab-payments" hidden>
+        <div class="toolbar"><input type="month" id="payMonth"><input id="payQ" placeholder="Rechercher…"><button class="primary" onclick="openPayment()">+ Paiement</button></div>
+        <div class="cols">
+          <div class="card"><h3>Historique</h3><div class="scroll-list scroll-list--side table-scroll"><table class="payments-table"><thead><tr><th>Reçu</th><th>Élève</th><th>Mois</th><th>Montant</th><th></th></tr></thead><tbody id="paymentsBody"></tbody></table></div></div>
+          <div class="card"><h3>Impayés &amp; relances WhatsApp</h3><div id="unpaidList" class="scroll-list scroll-list--side"></div></div>
+        </div>
+      </section>
+
+      <section id="tab-finance" hidden>
+        <div class="toolbar"><input type="month" id="finMonth"><a class="gold" id="finCsv" href="/api/reports/finance.csv">Rapport CSV</a><button class="primary" onclick="openExpense()">+ Dépense</button><button class="ghost" onclick="openCash()">Caisse du jour</button></div>
+        <div id="finKpis" class="grid kpi-grid"></div>
+        <div class="cols">
+          <div class="card"><h3>Dépenses du mois</h3><div id="expensesList" class="scroll-list scroll-list--side"></div></div>
+          <div class="card"><h3>Recettes par méthode / classe</h3><div id="finBreakdown" class="scroll-list scroll-list--side"></div></div>
+        </div>
+      </section>
+
+      <section id="tab-years" hidden>
+        <div class="toolbar"><button class="primary" onclick="openAcademicYear()">+ Année scolaire</button></div>
+        <div id="yearsGrid" class="grid scroll-list scroll-list--main scroll-list--grid"></div>
+      </section>
+
+      <section id="tab-teachers" hidden>
+        <div class="toolbar"><button class="primary" onclick="openTeacher()">+ Enseignant</button><button class="ghost" onclick="openSubject()">+ Matière</button><button class="ghost" onclick="openRoom()">+ Salle</button></div>
+        <div id="teachersGrid" class="grid scroll-list scroll-list--main scroll-list--grid"></div>
+      </section>
+      <section id="tab-timetable" hidden>
+        <div class="toolbar"><button class="primary" onclick="openTimetableSlot()">+ Créneau</button><button class="ghost" onclick="window.print()">Imprimer</button></div>
+        <div class="card"><div id="timetableList" class="scroll-list scroll-list--main"></div></div>
+      </section>
+      <section id="tab-grades" hidden>
+        <div class="toolbar"><button class="primary" onclick="openAssessment()">+ Évaluation</button></div>
+        <div class="card"><h3>Évaluations</h3><div id="assessmentsList" class="scroll-list scroll-list--main"></div></div>
+      </section>
+      <section id="tab-archives" hidden>
+        <div class="toolbar"><select id="archYear"><option value="">Toutes les années</option></select><select id="archMonth"><option value="">Tous les mois</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select><input id="archQ" placeholder="Rechercher élève, reçu…"><a class="gold" id="archCsv" href="/api/payments/archive.csv">Export CSV</a><button class="primary" onclick="window.print()">Imprimer</button></div>
+        <p id="archSpan" class="muted"></p>
+        <div id="archKpis" class="grid"></div>
+        <div class="archives-stack">
+          <div class="card archive-card"><h3>Tous les paiements</h3><div class="scroll-list scroll-list--archives table-scroll"><table class="archive-table"><thead><tr><th>Reçu</th><th>Élève</th><th>Classe</th><th>Mois</th><th>Date</th><th>Méthode</th><th>Montant</th><th></th></tr></thead><tbody id="archBody"></tbody></table></div></div>
+          <div class="card archive-total"><h3>Total par mois</h3><div id="archByMonth" class="archive-months scroll-list scroll-list--months"></div></div>
+          <div class="card deletions-card">
+            <div class="deletions-head">
+              <div><h3>Historique activité</h3><p class="muted">Ajouts et suppressions de paiements, élèves et classes, avec la date et l'heure.</p></div>
+              <div class="deletions-filters"><select id="actAction" aria-label="Action"><option value="">Toutes les actions</option><option value="added">Ajouts</option><option value="suppression">Suppressions</option></select><select id="delType" aria-label="Type"><option value="">Tous les types</option><option value="payment">Paiements</option><option value="student">Élèves</option><option value="class">Classes</option></select><input id="delQ" placeholder="Rechercher activité…"></div>
+            </div>
+            <div class="scroll-list scroll-list--archives table-scroll"><table class="deletions-table"><thead><tr><th>Action</th><th>Type</th><th>Nom / détails</th><th>Classe</th><th>Montant</th><th>Date / heure</th></tr></thead><tbody id="delBody"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="modalcard"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><form id="modalForm"></form></div></div>
+<div id="deleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteTitle"><div class="delete-card"><div class="delete-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0-1 14H8L7 6"/></svg></div><h3 id="deleteTitle">Confirmer la suppression</h3><p id="deleteMessage"></p><p id="deleteWarning" class="delete-warning" hidden></p><p id="deleteError" class="delete-error" hidden></p><div class="delete-actions"><button id="deleteCancel" class="ghost" type="button">Annuler</button><button id="deleteConfirm" class="danger-btn" type="button">Supprimer</button></div></div></div>
+<div id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successTitle"><div class="success-card"><div class="success-icon" aria-hidden="true">✓</div><h3 id="successTitle">Paiement bien enregistré</h3><div id="successDetails" class="success-details"></div><p id="successWa" class="success-wa"></p><div class="success-actions"><a id="successReceipt" class="gold" target="_blank" rel="noopener">Voir reçu</a><button id="successClose" class="primary" type="button">Fermer</button></div></div></div>
+<div id="authOverlay" hidden>
+  <div class="auth-card">
+    <div class="logo auth-logo">É</div>
+    <h2 id="authTitle">Connexion</h2>
+    <p id="authSub" class="muted">Gestion École — accès réservé au personnel autorisé.</p>
+    <form id="authForm">
+      <label id="authDisplayWrap" hidden>Nom affiché<input id="authDisplay" autocomplete="name"></label>
+      <label>Nom d'utilisateur<input id="authUsername" autocomplete="username" required></label>
+      <label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required></label>
+      <p id="authError" class="auth-error" hidden></p>
+      <button class="primary auth-submit" id="authSubmit">Se connecter</button>
+    </form>
+    <p class="muted auth-version">Version 2.6.0-prestige · Données locales protégées</p>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/static/app.js?v=2.6.0-prestige"></script>
+</body>
+</html>

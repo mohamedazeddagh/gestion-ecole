@@ -1,0 +1,14 @@
+# WhatsApp linked-device session: never commit
+whatsapp-service/auth/
+whatsapp-service/node_modules/
+whatsapp-service/*.log
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+ecole.db
+# Backups contain ecole.db + WhatsApp session: never commit/share
+backups/
+ecole.db-wal
+ecole.db-shm
+*.log

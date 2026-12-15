@@ -1,0 +1,27 @@
+# PostgreSQL pour l'edition multi-postes de Gestion Ecole.
+# Usage: docker compose -f docker-compose.postgres.yml up -d
+# Changez le mot de passe avant tout usage reel (variable ECOLE_PG_PASSWORD).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecole-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ecole
+      POSTGRES_USER: ecole
+      POSTGRES_PASSWORD: ${ECOLE_PG_PASSWORD:?Definissez ECOLE_PG_PASSWORD}
+    ports:
+      # Localhost uniquement par defaut: le backend tourne sur le meme
+      # serveur. Pour un acces reseau, passez par un reverse-proxy HTTPS
+      # devant le backend, jamais PostgreSQL expose directement.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ecole_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecole -d ecole"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ecole_pgdata:

@@ -1,0 +1,2 @@
+# Outils PostgreSQL (migration) — pas requis pour l'edition SQLite locale.
+psycopg[binary]>=3.2
